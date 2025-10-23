@@ -1,0 +1,24 @@
+name: Upload Portfolio
+
+on:
+push:
+branches:
+- main
+
+jobs:
+deploy:
+run-on: ubuntu-latest
+steps
+-name: Checkout Repository
+uses: actions/checkout@v4
+
+- name: Sync Files to S3
+uses: jakejarvis/s3-sync-action@master
+with:
+args: --acl public-read --follow-symlinks --delete
+env:
+AWS-S3-BUCKET: ${{secrets.AWS-S3.BUCKET}}
+AWS-ACCESS-KEY-ID: ${{secrets.AWS-ACCESS-KEY-ID}}
+AWS-SECRET-ACCESS-KEY:${{secrets.AWS-SECRET-ACCESS-KEY}}
+AWS-REGION: ${{ secrets.AWS-REGION}}
+SOURCE-DIR: 'Portfolio Website Design (4).zip' #change if your files are in a different directory
